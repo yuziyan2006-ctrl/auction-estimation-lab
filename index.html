@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="离线拍卖估值实验：根据藏品线索估算整箱价值和出价上限。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>拍卖估值实验室</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="estimate.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="mast"><span class="eyebrow">AUCTION ESTIMATION LAB / 01</span><span class="tag">离线 · 虚构样本</span></header>
+    <h1>拍卖估值实验室</h1>
+    <p class="intro">线索不完整时，先看下限。线索齐全后，再比较预算、整局费用和三种盈亏情景。</p>
+    <div class="layout">
+      <section class="card">
+        <h2>01 / 藏品线索</h2>
+        <div class="actions">
+          <button id="sample" type="button">载入示例线索</button>
+          <button id="filter" type="button">+ 目录匹配</button>
+          <button id="manual" type="button">+ 手动估值</button>
+        </div>
+        <p class="micro" id="catalog-name"></p>
+        <div id="lines"></div>
+        <label class="check"><input id="complete" type="checkbox"> 已录入整箱全部藏品</label>
+        <details>
+          <summary>查看或更换本地目录</summary>
+          <p class="micro">只在此页面内读取 JSON，不联网、不保存。刷新后恢复演示目录。</p>
+          <label class="file">导入目录 JSON<input type="file" id="import" accept=".json,application/json"></label>
+          <p class="micro" id="import-msg" role="status"></p>
+          <ul id="catalog"></ul>
+        </details>
+      </section>
+      <aside>
+        <section class="card controls">
+          <h2>02 / 整箱与出价条件</h2>
+          <div class="fields">
+            <label>外部估值下限<input id="box-low" type="number" min="0" step="1" placeholder="选填"></label>
+            <label>外部估值上限<input id="box-high" type="number" min="0" step="1" placeholder="选填"></label>
+            <label>整局固定费用<input id="fees" type="number" min="0" step="1" value="500"></label>
+            <label>整局总预算（含费用）<input id="budget" type="number" min="0" step="1" value="16000"></label>
+            <label>安全余量 %<input id="margin" type="number" min="0" max="100" step="1" value="20"></label>
+            <label>出价档位（从 0 起）<input id="step" type="number" min="1" step="1" value="100"></label>
+            <label>假定成交价<input id="bid" type="number" min="0" step="1" placeholder="选填"></label>
+          </div>
+        </section>
+        <section class="card result" aria-live="polite">
+          <h2>03 / 估值结果 <span>单位：演示币</span></h2>
+          <p id="state"></p>
+          <dl id="metrics"></dl>
+          <p id="profit"></p>
+        </section>
+      </aside>
+    </div>
+    <footer>演示数据完全虚构。候选等权均值不是掉率模型；工具不连接游戏，也不会自动出价。</footer>
+  </main>
+</body>
+</html>
